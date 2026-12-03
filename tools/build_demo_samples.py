@@ -36,6 +36,8 @@ def main() -> None:
             time.sleep(0.3)
         manifest = []
         for c in credits:
+            if not c.get("in_demo", True):  # kept in input_images/ and the README only
+                continue
             sid = Path(c["file"]).stem
             img = Image.open(SRC / c["file"]).convert("RGB")
             img.thumbnail((1280, 1280))

@@ -64,9 +64,10 @@
   <aside class="stack">
     <div class="card"><h2>Detections</h2><div id="dets" class="note">—</div></div>
     <div class="card note"><h2>Read this first</h2>
-      Trained on overhead CCTV frames from a few factories. On validation images unlike any training frame it finds
-      <b>about half of the bare hands</b>, and on ordinary close-up or outdoor photos it mostly fails (several samples here
-      show that). It's a demonstration, not a safety system.
+      Trained on overhead CCTV frames from a few factories. The six packing-line samples are that kind of view,
+      <b>picked from frames where it does well</b>. Across all validation frames unlike any training frame it finds
+      <b>82% of gloved hands but only about half of the bare hands</b>. On ordinary close-up or outdoor photos it mostly
+      fails (the last samples show that). It's a demonstration, not a safety system.
       <div id="credit" style="margin-top:8px"></div></div>
   </aside>
 </main>
@@ -103,8 +104,9 @@ async function openSample(id) {
   document.querySelectorAll(".thumb").forEach((el) => el.classList.toggle("active", el.dataset.id === id));
   $("title").textContent = s.title; $("look").hidden = false; $("look").innerHTML = "<b>What to look at:</b> " + esc(s.look_at);
   const c = s.credit;
-  $("credit").innerHTML = `Photo: <a href="${c.page}" target="_blank" rel="noopener">${esc(c.title)}</a> by ${esc(c.author)},
-    <a href="${c.licence_url}" target="_blank" rel="noopener">${esc(c.licence)}</a>, via Wikimedia Commons.`;
+  const via = c.page.includes("wikimedia.org") ? ", via Wikimedia Commons" : "";
+  $("credit").innerHTML = `Photo: <a href="${c.page}" target="_blank" rel="noopener" style="overflow-wrap:anywhere">${esc(c.title)}</a> by ${esc(c.author)},
+    <a href="${c.licence_url}" target="_blank" rel="noopener">${esc(c.licence)}</a>${via}.`;
   $("live").disabled = staticMode; msg("precomputed result");
   await show(s.image, await (await fetch(s.result)).json());
 }

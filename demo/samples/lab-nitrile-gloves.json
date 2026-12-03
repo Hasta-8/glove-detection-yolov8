@@ -12,9 +12,9 @@
   "exif_orientation": 1
  },
  "timings": {
-  "decode_ms": 12.2,
-  "model_ms": 120.6,
-  "total_ms": 132.8
+  "decode_ms": 13.2,
+  "model_ms": 129.7,
+  "total_ms": 143.0
  },
  "model": "yolov8s-glove best_50epc.pt (sha256 cbceb1a10dc6)",
  "confidence_threshold": 0.25

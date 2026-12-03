@@ -1,7 +1,47 @@
 {
+ "packing-line-1": {
+  "title": "Packing line 1 (gloved and bare)",
+  "look_at": "All 6 labelled hands found with the right class (4 gloved, 2 bare), no false boxes. A validation frame from the dataset's own packing-line camera (the view it was trained for), not a near-copy of any training frame."
+ },
+ "packing-line-2": {
+  "title": "Packing line 2 (gloved and bare)",
+  "look_at": "All 5 labelled hands found with the right class (3 gloved, 2 bare), no false boxes. A validation frame from the dataset's own packing-line camera (the view it was trained for), not a near-copy of any training frame."
+ },
+ "packing-line-3": {
+  "title": "Packing line 3 (gloved and bare)",
+  "look_at": "All 5 labelled hands found with the right class (3 gloved, 2 bare), no false boxes. A validation frame from the dataset's own packing-line camera (the view it was trained for), not a near-copy of any training frame. The small blue \"no_mask\" box on the left is drawn into the source image, not by this model."
+ },
+ "packing-line-4": {
+  "title": "Packing line 4 (mostly bare hands)",
+  "look_at": "All 8 labelled hands found with the right class (2 gloved, 6 bare), no false boxes. A validation frame from the dataset's own packing-line camera (the view it was trained for), not a near-copy of any training frame."
+ },
+ "packing-line-5": {
+  "title": "Packing line 5 (gloved and bare)",
+  "look_at": "5 of 6 labelled hands found (both gloved, 3 of 4 bare), no false boxes. A validation frame from the dataset's own packing-line camera (the view it was trained for), not a near-copy of any training frame."
+ },
+ "packing-line-6": {
+  "title": "Packing line 6 (gloved and bare)",
+  "look_at": "All 4 labelled hands found with the right class (2 gloved, 2 bare), no false boxes. A validation frame from the dataset's own packing-line camera (the view it was trained for), not a near-copy of any training frame."
+ },
+ "garment-factory-thailand": {
+  "title": "Garment factory, a new scene (bare hands)",
+  "look_at": "A factory it never saw, photographed from above like its cameras: 4 of its 5 boxes are on bare hands (the fifth is on a thread cone), and many hands further back are missed. Checked by eye; this photo has no labels."
+ },
+ "garment-factory-vietnam": {
+  "title": "Garment factory 2, a new scene (bare hands)",
+  "look_at": "A factory it never saw: both boxes are on a worker's bare hands, at the back right. The front worker's hands, larger and closer to the camera, are missed. Checked by eye; this photo has no labels."
+ },
  "jackhammer-gloves": {
-  "title": "Jackhammer, outdoors (gloved)",
+  "title": "Outside its training data: jackhammer, outdoors (gloved)",
   "look_at": "Both \"gloved hand\" boxes are on the ear defenders and the \"bare hand\" box is on the tool pouch; the yellow-gloved hands themselves are missed. Outdoor, eye-level photos are unlike the overhead factory cameras it was trained on."
+ },
+ "lab-nitrile-gloves": {
+  "title": "Outside its training data: lab, nitrile gloves",
+  "look_at": "Nothing detected on two clearly gloved hands."
+ },
+ "tools-no-hands": {
+  "title": "Outside its training data: tools, no hands",
+  "look_at": "Correctly empty: no hands, no boxes."
  },
  "red-work-glove": {
   "title": "Red work glove, close-up",
@@ -15,10 +55,6 @@
   "title": "Welding (gloved)",
   "look_at": "Nothing detected: thick welding gloves seen close up never appear in the training data."
  },
- "lab-nitrile-gloves": {
-  "title": "Lab, nitrile gloves",
-  "look_at": "Nothing detected on two clearly gloved hands."
- },
  "machine-operator-bare-hands": {
   "title": "Machine operator (bare hands)",
   "look_at": "Nothing detected: the bare hands holding a phone are missed. Missed bare hands are this model's main failure, even on its own validation data."
@@ -26,9 +62,5 @@
  "salt-worker-distant": {
   "title": "Salt workers, distant (bare hands)",
   "look_at": "One \"gloved hand\" box, on the basket. The workers' hands are tiny; small hands are found 6-25% of the time even on training-like data."
- },
- "tools-no-hands": {
-  "title": "Tools, no hands",
-  "look_at": "Correctly empty: no hands, no boxes."
  }
 }

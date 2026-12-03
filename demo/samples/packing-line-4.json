@@ -1,0 +1,102 @@
+{
+ "request_id": "precomputed",
+ "detections": [
+  {
+   "label": "bare_hand",
+   "confidence": 0.712,
+   "bbox": [
+    90,
+    196,
+    139,
+    241
+   ]
+  },
+  {
+   "label": "bare_hand",
+   "confidence": 0.667,
+   "bbox": [
+    219,
+    79,
+    254,
+    111
+   ]
+  },
+  {
+   "label": "bare_hand",
+   "confidence": 0.654,
+   "bbox": [
+    192,
+    103,
+    207,
+    166
+   ]
+  },
+  {
+   "label": "bare_hand",
+   "confidence": 0.643,
+   "bbox": [
+    55,
+    198,
+    84,
+    261
+   ]
+  },
+  {
+   "label": "gloved_hand",
+   "confidence": 0.614,
+   "bbox": [
+    234,
+    259,
+    263,
+    323
+   ]
+  },
+  {
+   "label": "bare_hand",
+   "confidence": 0.545,
+   "bbox": [
+    0,
+    296,
+    21,
+    341
+   ]
+  },
+  {
+   "label": "bare_hand",
+   "confidence": 0.361,
+   "bbox": [
+    162,
+    102,
+    188,
+    140
+   ]
+  },
+  {
+   "label": "gloved_hand",
+   "confidence": 0.348,
+   "bbox": [
+    268,
+    277,
+    315,
+    321
+   ]
+  }
+ ],
+ "counts": {
+  "gloved_hand": 2,
+  "bare_hand": 6
+ },
+ "image": {
+  "format": "JPEG",
+  "width": 416,
+  "height": 416,
+  "exif_orientation": 1
+ },
+ "timings": {
+  "decode_ms": 2.6,
+  "model_ms": 179.3,
+  "total_ms": 181.9
+ },
+ "model": "yolov8s-glove best_50epc.pt (sha256 cbceb1a10dc6)",
+ "confidence_threshold": 0.25
+}

@@ -88,8 +88,9 @@ YOLOv8s pretrained on COCO, fine-tuned 50 epochs at 640×640, batch 16, Ultralyt
 **Data:** the Roboflow Universe project `personal-protective-equipment/ppes-kaxsi`,
 version 8 (~12,000 images, 12 PPE classes), filtered to its glove and no-glove
 classes and relabelled `gloved_hand` / `bare_hand`: 6,984 training and 882 validation
-images. The dataset is not redistributed here and the published numbers are
-aggregates only.
+images. The dataset is CC BY 4.0; six of its validation frames are included as demo
+samples (credited in `input_images/credits.json`). The full dataset is not redistributed
+here.
 
 ## Quick start
 
@@ -136,16 +137,32 @@ mounted read-only); ready in about 20 s.
 
 ### Sample photos
 
+The demo shows the first eleven, in this order. **Where it works:** six frames from the
+dataset's own packing-line camera, the view it was trained for. They are validation frames
+that are not near-copies of any training frame (the clean subset), **picked because it does
+well on them**; over the whole clean subset it finds 82 % of gloved hands and 54 % of bare
+hands. Then two factories it never saw, photographed from above. **Where it fails:** close-up,
+outdoor and lab photos unlike its training data.
+
 | Photo | What the model did | Credit |
 |---|---|---|
+| [Packing line 1](input_images/packing-line-1.jpg) | All 6 labelled hands found with the right class (4 gloved, 2 bare), no false boxes. | [PPEs v8](https://universe.roboflow.com/personal-protective-equipment/ppes-kaxsi), validation `fglov1145`, CC BY 4.0 |
+| [Packing line 2](input_images/packing-line-2.jpg) | All 5 found (3 gloved, 2 bare), no false boxes. | [PPEs v8](https://universe.roboflow.com/personal-protective-equipment/ppes-kaxsi), validation `img395`, CC BY 4.0 |
+| [Packing line 3](input_images/packing-line-3.jpg) | All 5 found (3 gloved, 2 bare), no false boxes. The small blue "no_mask" box is drawn into the source image. | [PPEs v8](https://universe.roboflow.com/personal-protective-equipment/ppes-kaxsi), validation `PP02img1159`, CC BY 4.0 |
+| [Packing line 4](input_images/packing-line-4.jpg) | All 8 found (2 gloved, 6 bare), no false boxes. | [PPEs v8](https://universe.roboflow.com/personal-protective-equipment/ppes-kaxsi), validation `PP02img478`, CC BY 4.0 |
+| [Packing line 5](input_images/packing-line-5.jpg) | 5 of 6 found (both gloved, 3 of 4 bare), no false boxes. | [PPEs v8](https://universe.roboflow.com/personal-protective-equipment/ppes-kaxsi), validation `nglov172`, CC BY 4.0 |
+| [Packing line 6](input_images/packing-line-6.jpg) | All 4 found (2 gloved, 2 bare), no false boxes. | [PPEs v8](https://universe.roboflow.com/personal-protective-equipment/ppes-kaxsi), validation `nglov123`, CC BY 4.0 |
+| [Garment factory, a new scene](input_images/garment-factory-thailand.jpg) | 4 of its 5 boxes are on bare hands (the fifth on a thread cone); many hands further back are missed. Checked by eye (no labels). | [Greg Walters](https://commons.wikimedia.org/wiki/File:Garment_Factory_Workers_in_Thailand.jpg), CC BY 2.0 |
+| [Garment factory 2, a new scene](input_images/garment-factory-vietnam.jpg) | Both boxes are on one worker's bare hands; the front worker's larger, closer hands are missed. Checked by eye (no labels). | [Eric Wolfe](https://commons.wikimedia.org/wiki/File:Clothing_Factory_Workers_at_Thuan_Phuong_Garment_Company.jpg), CC BY-SA 4.0 |
 | [Jackhammer, outdoors (gloved)](input_images/jackhammer-gloves.jpg) | Both "gloved hand" boxes are on the ear defenders and the "bare hand" box is on the tool pouch; the yellow-gloved hands themselves are missed. Outdoor, eye-level photos are unlike the overhead factory cameras it was trained on. | [Hk6rsf](https://commons.wikimedia.org/wiki/File:Colombia_Jackhammer_01.jpg), Public domain |
+| [Lab, nitrile gloves](input_images/lab-nitrile-gloves.jpg) | Nothing detected on two clearly gloved hands. | [M Joko Apriyo Putro](https://commons.wikimedia.org/wiki/File:Arranging_capsules.jpg), CC BY 4.0 |
+| [Tools, no hands](input_images/tools-no-hands.jpg) | Correctly empty: no hands, no boxes. | [Edward Middleton](https://commons.wikimedia.org/wiki/File:A_mechanic_at_work_2.jpg), CC BY-SA 4.0 |
+| *Not in the demo (same failure, more examples):* | | |
 | [Red work glove, close-up](input_images/red-work-glove.jpg) | The only box is a "bare hand" on the worker's head; the large red glove is missed. Close-ups are far from the training data, where hands are small and seen from above. | [Shixart1985](https://commons.wikimedia.org/wiki/File:Man_works_with_glass_in_a_factory_setting_wearing_gloves_and_focusing_on_his_task.jpg), CC BY 2.0 |
 | [Handling a metal sheet (gloved)](input_images/metal-sheet-gloves.jpg) | Nothing detected, though a red-gloved hand is in view. | [Shixart1985](https://commons.wikimedia.org/wiki/File:Worker_handling_a_metal_sheet_in_a_manufacturing_facility.jpg), CC BY 2.0 |
 | [Welding (gloved)](input_images/welding-gloves.jpg) | Nothing detected: thick welding gloves seen close up never appear in the training data. | [Prowelder87](https://commons.wikimedia.org/wiki/File:Tig_Welding_WP9.jpg), CC BY-SA 4.0 |
-| [Lab, nitrile gloves](input_images/lab-nitrile-gloves.jpg) | Nothing detected on two clearly gloved hands. | [M Joko Apriyo Putro](https://commons.wikimedia.org/wiki/File:Arranging_capsules.jpg), CC BY 4.0 |
 | [Machine operator (bare hands)](input_images/machine-operator-bare-hands.jpg) | Nothing detected: the bare hands holding a phone are missed. Missed bare hands are this model's main failure, even on its own validation data. | [Shixart1985](https://commons.wikimedia.org/wiki/File:A_worker_operates_a_machine_while_checking_a_mobile_device_in_a_workshop_setting.jpg), CC BY 2.0 |
 | [Salt workers, distant (bare hands)](input_images/salt-worker-distant.jpg) | One "gloved hand" box, on the basket. The workers' hands are tiny; small hands are found 6-25% of the time even on training-like data. | [Dey.sandip](https://commons.wikimedia.org/wiki/File:Salt_workers_of_Marakkanam.jpg), CC BY-SA 4.0 |
-| [Tools, no hands](input_images/tools-no-hands.jpg) | Correctly empty: no hands, no boxes. | [Edward Middleton](https://commons.wikimedia.org/wiki/File:A_mechanic_at_work_2.jpg), CC BY-SA 4.0 |
 
 ## Model
 
@@ -199,7 +216,7 @@ tools/                download_model.py (fetches and verifies the model), build_
 eval/                 leakage check, error analysis, inference-path check; results/ (metrics only)
 tests/                unit and API tests (stand-in model)
 Dockerfile, docker-compose.yml   the container (model mounted at run time)
-input_images/         openly licensed work photos (credits.json)
+input_images/         openly licensed sample photos (credits.json; in_demo=false = README only)
 yolov8_ppe_dataset_fineTuning.ipynb   data filtering and training, as run on Colab
 ```
 
@@ -209,5 +226,7 @@ The code in this repository is MIT-licensed ([LICENSE](LICENSE)). It runs on
 [Ultralytics YOLOv8](https://github.com/ultralytics/ultralytics), which is AGPL-3.0,
 and the fine-tuned weights are AGPL-3.0 too; distributing a product built on them
 falls under the AGPL unless you hold an Ultralytics enterprise licence. Sample photos:
-Wikimedia Commons, each under its own licence, listed in
+six validation frames from the Roboflow Universe dataset
+[PPEs](https://universe.roboflow.com/personal-protective-equipment/ppes-kaxsi) (CC BY 4.0,
+unmodified) and Wikimedia Commons photos, each under its own licence, listed in
 [`input_images/credits.json`](input_images/credits.json).
