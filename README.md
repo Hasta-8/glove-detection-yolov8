@@ -11,7 +11,7 @@ CPU is enough.
 > photos unlike its factory-camera training data it fails outright**, so treat it as a
 > demonstration, not a safety system.
 
-**▶ [Try the online demo](https://hasta-8.github.io/glove-detection-yolov8/)** (precomputed results, runs in the browser) · **[90-second narrated walkthrough video](https://youtu.be/nOzdFzO_gJ4)**
+**▶ [Try the online demo](https://hasta-8.github.io/glove-detection-yolov8/)** (precomputed results, runs in the browser) · **[2-minute narrated walkthrough video](https://youtu.be/vSpUojogAPU)**
 
 ## Status
 
@@ -21,7 +21,7 @@ CPU is enough.
 | Evaluation with data leakage stated; error analysis | IMPLEMENTED (`eval/`) |
 | FastAPI service with upload validation, tests in CI, Docker | IMPLEMENTED |
 | Demo page and online static copy | IMPLEMENTED |
-| Walkthrough video on YouTube | DONE ([narrated walkthrough](https://youtu.be/nOzdFzO_gJ4)) |
+| Walkthrough video on YouTube | DONE ([narrated walkthrough](https://youtu.be/vSpUojogAPU)) |
 
 ## Results (measured)
 
